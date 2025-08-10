@@ -1,0 +1,250 @@
+/* Stil pentru butonul burger */
+.burger {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: none; /* Ascuns implicit */
+    flex-direction: column;
+    justify-content: space-between;
+    height: 24px;
+    width: 30px;
+    z-index: 1001;
+}
+
+.burger span {
+    background: white;
+    border-radius: 5px;
+    height: 4px;
+    width: 100%;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Transformări pentru animația burger */
+.burger.active span:nth-child(1) {
+    transform: translateY(10px) rotate(45deg);
+}
+.burger.active span:nth-child(2) {
+    opacity: 0;
+}
+.burger.active span:nth-child(3) {
+    transform: translateY(-10px) rotate(-45deg);
+}
+
+/* Link-urile din navbar */
+.nav-links {
+    display: flex;
+    gap: 15px;
+}
+
+/* Meniu mobil */
+@media (max-width: 768px) {
+    .burger {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: #ff99cc;
+        width: 100%;
+        padding: 10px 0;
+        z-index: 1000;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        margin: 10px 0;
+        text-align: center;
+    }
+}
+
+
+
+
+body, h1, h2, p, a {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    color: #333;
+}
+
+body {
+    background: linear-gradient(135deg, #ffe6f0, #ffccff); /* Gradient roz deschis */
+    line-height: 1.6;
+    position: relative; /* Pentru a poziționa decorările */
+    overflow-x: hidden;
+}
+
+/* Forme decorative pe fundal */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.4;
+    z-index: 0;
+}
+
+body::before {
+    width: 300px;
+    height: 300px;
+    background: #ff99cc;
+    top: -50px;
+    left: -50px;
+    animation: float 6s ease-in-out infinite;
+}
+
+body::after {
+    width: 400px;
+    height: 400px;
+    background: #ffb3d9;
+    bottom: -100px;
+    right: -100px;
+    animation: float 8s ease-in-out infinite;
+}
+
+/* Animația "float" pentru formele decorative */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(20px);
+    }
+}
+
+.logo {
+    width: 120px; /* Dimensiune pentru logo */
+    height: 120px; /* Dimensiune egală pentru a fi un cerc */
+    border-radius: 50%; /* Face imaginea rotundă */
+    margin-left: 20px; /* Distanță față de marginea stângă */
+    display: block;
+    border: 4px solid #ff99cc; /* Bordiță decorativă */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Adaugă o umbră subtilă */
+    transition: box-shadow 0.3s ease, transform 0.3s; /* Tranziții pentru hover */
+}
+
+.logo:hover {
+    transform: scale(1.1); /* Mărește puțin logo-ul la hover */
+    box-shadow: 0 6px 12px rgba(255, 77, 136, 0.4); /* Umbra devine mai pronunțată la hover */
+    border-color: #ff4d88; /* Schimbă culoarea bordurii */
+}
+
+/* Navigația */
+nav {
+    background: #ff99cc; /* Fundal roz */
+    color: white;
+    text-align: center;
+    position: sticky; /* Face ca navbar-ul să rămână vizibil */
+    top: 0; /* Poziția exactă în partea de sus */
+    z-index: 1000; /* Se asigură că este deasupra altor elemente */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Adaugă o umbră */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px; /* Spațiere între logo și linkuri */
+    padding: 10px; /* Spațiu interior */
+}
+
+
+/* Logo în navbar */
+nav .logo {
+    width: 80px; /* Dimensiune mai mică pentru logo */
+    height: 80px;
+    border-radius: 50%;
+    border: 4px solid #ff99cc;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s, border-color 0.3s;
+    margin-right: 20px; /* Adaugă un spațiu între logo și linkuri */
+}
+
+/* Link-uri din navbar */
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: color 0.3s, transform 0.2s;
+}
+
+/* Hover pentru link-uri */
+nav a:hover {
+    color: #ffd6e7;
+    transform: scale(1.1);
+}
+
+
+
+/* Titlul principal */
+h1 {
+    text-align: center;
+    margin: 30px 0;
+    color: #ff4d88;
+    font-size: 36px;
+}
+
+/* Imaginea principală */
+img {
+    display: block;
+    margin: 20px auto;
+    border-radius: 15px;
+    border: 4px solid #ff99cc;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    cursor: pointer; /* Arată că imaginea poate fi interacționată */
+    transition: transform 0.4s ease, box-shadow 0.3s ease;
+}
+
+img:active {
+    transform: scale(1.2) rotate(10deg); /* Zoom + Rotire */
+    box-shadow: 0 12px 25px rgba(255, 77, 136, 0.4); /* Umbra devine mai dramatică */
+}
+
+/* Secțiuni */
+section {
+    margin: 30px auto;
+    max-width: 800px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+section h2 {
+    text-align: center;
+    color: #ff4d88;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+section p {
+    font-size: 18px;
+    margin: 10px 20px;
+    text-align: justify;
+}
+
+/* Linkuri */
+a {
+    color: #ff4d88;
+    text-decoration: none;
+    transition: text-shadow 0.3s, transform 0.3s;
+}
+
+a:hover {
+    text-shadow: 0 0 8px #ff80b3;
+    transform: scale(1.05);
+}
+
+/* Linie de separare */
+hr {
+    margin: 40px auto;
+    width: 80%;
+    border: none;
+    border-top: 2px dashed #ff4d88;
+}
